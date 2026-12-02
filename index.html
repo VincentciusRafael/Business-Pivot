@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Pivot Advisor v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ea;--ink:#0e1a14;--mut:#5d6b62;--line:#d5dbd0;--g:#1f7a5a;--or:#e89a0c;--red:#d6452f;--card:#fbfcf9;--deep:#12281f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{padding:28px 22px;position:sticky;top:0;height:100vh;border-right:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:34px}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--deep);position:relative;flex:none}
+.mark::after{content:"";position:absolute;right:7px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--or)}
+.mark::before{content:"";position:absolute;left:8px;bottom:8px;width:14px;height:3px;border-radius:2px;background:#fff;box-shadow:0 -7px 0 #fff9}
+.brand b{font-size:1rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+nav{counter-reset:s;position:relative}
+nav::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:var(--line)}
+aside a{display:block;position:relative;color:var(--mut);text-decoration:none;padding:9px 0 9px 44px;font-size:.92rem;font-weight:600}
+aside a::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-size:.78rem;font-weight:800;color:var(--mut)}
+aside a:hover{color:var(--ink)}
+aside a.on{color:var(--ink)}
+aside a.on::before{background:var(--deep);border-color:var(--deep);color:#fff}
+aside a.lock{opacity:.45;pointer-events:none}
+main{padding:34px 36px 60px;max-width:1080px;width:100%}
+.hero{margin-bottom:26px}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4.1rem);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 14px;max-width:14ch}
+.hero p{max-width:54ch;color:var(--mut);font-size:1.05rem;margin:0 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:.82rem;font-weight:600;padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;margin-bottom:22px;scroll-margin-top:16px}
+h2{font-size:1.65rem;margin:0 0 4px;letter-spacing:-.025em;font-weight:800}
+h3{font-size:.98rem;margin:26px 0 10px;font-weight:800}
+.sub{color:var(--mut);font-size:.92rem;margin:0 0 18px}
+label{font-size:.85rem;font-weight:600;display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-weight:600;color:var(--mut);padding:4px 6px;font-size:.8rem}
+td{padding:3px 4px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;font:inherit;background:#fff;color:var(--ink);transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:#aab5ab}
+textarea{min-height:90px;font-size:.85rem}
+.tw{overflow-x:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+button{font:inherit;font-weight:700;padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .1s}
+button:hover{border-color:var(--ink)}
+button:active{transform:scale(.97)}
+button.p{background:var(--or);border-color:var(--or);color:#1c1300;padding:13px 26px;font-size:1rem}
+button.p:hover{background:#f5ab22;border-color:#f5ab22}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+details{border:1.5px dashed var(--line);border-radius:14px;padding:12px 16px;margin-top:16px}
+summary{cursor:pointer;font-weight:700;font-size:.92rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:500;font-size:.9rem;margin:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.checks label:has(input:checked){border-color:var(--g);background:#eaf5ef}
+.checks input{accent-color:var(--g);width:17px;height:17px}
+.hide{display:none}
+.top{display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:center;margin:6px 0 10px;background:var(--deep);color:#fff;border-radius:18px;padding:24px}
+.gauge{text-align:center}
+.gauge path:first-child{stroke:#2b4538}
+.gauge b{font-size:2.6rem;display:block;margin-top:-38px;line-height:1;letter-spacing:-.03em}
+.gauge span{font-size:.85rem;font-weight:700;color:#fff!important;display:inline-block;margin-top:6px;padding:2px 12px;border-radius:99px;background:#ffffff1f}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 12px}
+.kpi{border-left:4px solid var(--line);padding:2px 12px}
+.kpi b{display:block;font-size:1.3rem;letter-spacing:-.02em}
+.kpi small{color:var(--mut)}
+.kpi.bad{border-color:var(--red)}.kpi.ok{border-color:var(--g)}
+.top .kpi b{color:#fff}.top .kpi small{color:#aebfb4}
+.top .kpi.ok{border-color:#4fc08f}.top .kpi.bad{border-color:#ff7a62}
+.bar{height:14px;border-radius:7px;background:#e3e8df;overflow:hidden;display:flex;margin:8px 0;gap:3px}
+.bar i{display:block;height:100%;border-radius:7px}
+.cause{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.sev{flex:0 0 86px;font-weight:700;font-size:.76rem;padding:4px 0;border-radius:99px;text-align:center;height:max-content;color:#fff}
+.t{background:var(--red)}.s{background:var(--or);color:#1c1300}.r{background:var(--g)}
+.pivots{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.pv{text-align:left;font-weight:400;border:1.5px solid var(--line);border-radius:18px;padding:18px;display:block;line-height:1.5}
+.pv b{display:block;font-size:1.05rem;margin:2px 0 4px;letter-spacing:-.01em}
+.fit{font-size:.78rem;font-weight:700;color:var(--g)}
+.pv small{display:block;color:var(--mut);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.pv[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.pv[aria-pressed=true] .fit{color:var(--or)}
+.pv[aria-pressed=true] small{color:#aebfb4;border-color:#2b4538}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:16px 0;padding:18px;background:#fff;border:1.5px solid var(--line);border-radius:16px}
+.sl label span{color:var(--g);font-weight:800}
+.sl input{width:100%;accent-color:var(--g)}
+svg{width:100%;height:auto;display:block}
+.lg{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;margin-top:8px;color:var(--mut)}
+.lg i{display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.vd{border-radius:14px;padding:14px 18px;margin-top:16px;background:#eaf5ef;border-left:5px solid var(--g)}
+.vd.w{background:#fdf3df;border-color:var(--or)}
+.cmp tr{cursor:pointer}.cmp tr:hover td{background:#f1f3ed}
+.cmp td,.cmp th{padding:10px 10px;border-bottom:1px solid var(--line)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan div{background:#fff;border:1.5px solid var(--line);border-top:4px solid var(--g);border-radius:14px;padding:14px 16px;font-size:.9rem}
+.plan b{display:block;margin-bottom:4px}
+@media(max-width:860px){body{display:block}aside{position:static;height:auto;padding:14px 16px;border:0}.brand{margin-bottom:10px}nav{display:flex;gap:14px;overflow-x:auto}nav::before{display:none}aside a{white-space:nowrap;padding:6px 0 6px 36px}main{padding:14px 14px 40px}section{padding:20px;border-radius:18px}.g2,.g3,.plan,.top{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Tabel input data (ramah pengguna) ===== */
+.hint{display:flex;gap:8px;align-items:flex-start;background:#eaf5ef;border-radius:12px;padding:10px 14px;font-size:.85rem;color:#17503b;margin:0 0 14px}
+.hint b{font-weight:800}
+.dt{min-width:780px;border-collapse:separate;border-spacing:0 6px}
+.dt th{padding:4px 8px;font-size:.78rem;line-height:1.25;vertical-align:bottom}
+.dt td{padding:0 4px}
+.dt th:first-child,.dt td:first-child{width:96px}
+.dt th:last-child,.dt td:last-child{width:52px}
+.dt input{padding:11px 12px}
+.dt input.num{text-align:right;font-variant-numeric:tabular-nums}
+.dt input::placeholder{color:#a9b3aa}
+.dt td.del{text-align:center}
+.dt td.del button{width:36px;height:36px;padding:0;border-radius:50%;color:var(--mut);line-height:1}
+.dt td.del button:hover{border-color:var(--red);color:var(--red);background:#fdeeea}
+.pdfnote{font-size:.85rem;color:var(--mut);margin:10px 0 0}
+@media(max-width:720px){
+  .tw{overflow:visible}
+  .dt{min-width:0;display:block;border-spacing:0}
+  .dt thead{display:none}
+  .dt tbody{display:block}
+  .dt tr{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--g);border-radius:16px;padding:14px;margin-bottom:12px}
+  .dt td{display:block;padding:0;width:auto!important}
+  .dt td::before{content:attr(data-label);display:block;font-size:.76rem;font-weight:700;color:var(--mut);margin-bottom:5px}
+  .dt td:nth-child(1){grid-column:1/-1;padding-right:46px}
+  .dt td:nth-child(2){grid-column:1/-1}
+  .dt td.del{position:absolute;top:10px;right:10px}
+  .dt td.del::before{display:none}
+  .dt input{padding:13px 12px;font-size:1rem}
+}
+
+/* ===== Laporan PDF (hanya tampil saat cetak) ===== */
+#report{display:none;color:var(--ink);font-size:10.5pt;line-height:1.5}
+#report .rp-head{background:var(--deep);color:#fff;border-radius:18px;padding:24px 26px;display:grid;grid-template-columns:1fr 160px;gap:22px;align-items:center;position:relative;overflow:hidden}
+#report .rp-head::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:#e89a0c22}
+#report .rp-brand{display:flex;gap:9px;align-items:center;font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:#cfe0d5;margin-bottom:16px}
+#report .rp-brand .mark{width:26px;height:26px;border-radius:8px;background:#2b4538}
+#report .rp-brand .mark::after{width:8px;height:8px;right:5px;top:5px}
+#report .rp-brand .mark::before{left:6px;bottom:6px;width:11px;height:2px;box-shadow:0 -5px 0 #fff9}
+#report .rp-head h1{font-size:1.9rem;line-height:1.08;margin:0 0 6px;letter-spacing:-.03em;font-weight:800}
+#report .rp-head p{margin:0;color:#aebfb4;font-size:.85rem}
+#report .rp-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+#report .rp-tags span{font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:99px;background:#ffffff1f;color:#fff}
+#report .gauge{position:relative;z-index:1}
+#report .gauge svg{width:150px;margin:0 auto}
+#report .gauge b{font-size:2.2rem;margin-top:-30px;color:#fff}
+#report .rp-h{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:800;letter-spacing:-.02em;margin:18px 0 4px;break-after:avoid}
+#report .rp-h i{width:27px;height:27px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.8rem;flex:none}
+#report .rp-s{color:var(--mut);font-size:.85rem;margin:0 0 10px;break-after:avoid}
+#report .rp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#report .rp-k{border:1px solid var(--line);border-top:4px solid var(--g);border-radius:12px;padding:10px 12px;background:#fbfcf9;break-inside:avoid}
+#report .rp-k.bad{border-top-color:var(--red)}
+#report .rp-k b{display:block;font-size:1.15rem;letter-spacing:-.02em;line-height:1.2}
+#report .rp-k small{color:var(--mut);font-size:.74rem}
+#report .rp-k.bad b{color:var(--red)}
+#report .rp-k.ok b{color:#17674b}
+#report table{width:100%;border-collapse:collapse;font-size:.76rem;break-inside:avoid}
+#report th{background:var(--deep);color:#fff;font-weight:700;padding:7px 8px;text-align:right;font-size:.72rem}
+#report th:first-child,#report td:first-child{text-align:left}
+#report th:first-child{border-radius:10px 0 0 0}#report th:last-child{border-radius:0 10px 0 0}
+#report td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#report tbody tr:nth-child(even) td{background:#f3f6f0}
+#report td:first-child{font-weight:700}
+#report .neg{color:var(--red);font-weight:700}#report .pos{color:#17674b;font-weight:700}
+#report .rp-card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;break-inside:avoid;margin-top:8px}
+#report .rp-cause{display:flex;gap:12px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+#report .rp-cause:last-child{border-bottom:0}
+#report .sev{flex:0 0 74px;font-size:.68rem;padding:3px 0}
+#report .rp-cause b{font-size:.92rem}
+#report .rp-cause span.t2{display:block;color:var(--mut);font-size:.82rem}
+#report .rp-pivot{background:linear-gradient(135deg,#fdf3df,#fff);border:1px solid #f0d9a6;border-left:7px solid var(--or);border-radius:14px;padding:16px 18px;break-inside:avoid}
+#report .rp-pivot h3{font-size:1.25rem;margin:0 0 2px;letter-spacing:-.02em}
+#report .rp-pivot p{margin:0 0 10px;color:#4a5a50}
+#report .rp-chips{display:flex;gap:6px;flex-wrap:wrap}
+#report .rp-chips span{font-size:.74rem;font-weight:700;padding:3px 11px;border-radius:99px;background:#fff;border:1px solid #e6cf97}
+#report .rp-chart{border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;break-inside:avoid;background:#fff}
+#report .rp-chart svg{max-height:42mm}
+#report .rp-grp{break-inside:avoid}
+#report .lg{margin-top:6px;font-size:.72rem}
+#report .vd{margin-top:12px;break-inside:avoid;font-size:.88rem}
+#report .rp-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#report .rp-step{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;break-inside:avoid;position:relative}
+#report .rp-step em{width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;margin-bottom:8px}
+#report .rp-step b{display:block;margin-bottom:4px}
+#report .rp-step span{font-size:.84rem;color:#33443a}
+#report .rp-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);color:var(--mut);font-size:.72rem;display:flex;justify-content:space-between;gap:16px;break-inside:avoid}
+#report .rp-pb{break-before:page}
+#report .cmp tr{cursor:auto}
+#report .cmp td,#report .cmp th{border-bottom:1px solid var(--line)}
+#report .cmp td:first-child{white-space:normal}
+#report .cmp td,#report .cmp th{padding:5px 8px!important}
+#report .cmp th{font-size:.72rem}
+
+@page{size:A4;margin:11mm}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{background:#fff}
+  body{display:block;font-size:10.5pt}
+  aside,main>*:not(#report){display:none!important}
+  main{padding:0;max-width:none;margin:0}
+  #report{display:block}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="mark"></div><b>Business<br>Pivot Advisor</b></div>
+  <nav>
+    <a href="#s1" class="on">Data penjualan</a>
+    <a href="#s2" class="lock" data-l>Diagnosis</a>
+    <a href="#s3" class="lock" data-l>Alternatif pivot</a>
+    <a href="#s4" class="lock" data-l>Simulasi dampak</a>
+    <a href="#s5" class="lock" data-l>Rencana 90 hari</a>
+  </nav>
+</aside>
+<main>
+<header class="hero">
+  <h1>Penjualan turun? Cari tahu apa yang harus diubah.</h1>
+  <p>Masukkan data penjualan Anda. Kami cari penyebabnya, usulkan arah pivot, dan simulasikan dampaknya sebelum Anda mengeluarkan modal.</p>
+  <div class="chips"><span>Data tetap di browser Anda</span><span>Simulasi 6 bulan</span><span>Rencana 90 hari</span></div>
+</header>
+<section id="s1">
+  <h2>Mulai dari data penjualan</h2>
+  <p class="sub">Isi 4–12 bulan terakhir, urut dari terlama. Data tersimpan di browser Anda saja.</p>
+  <div class="hint"><span>💡</span><span><b>Tips:</b> cukup ketik angkanya saja, titik pemisah ribuan muncul otomatis. Contoh omzet <b>48000000</b> tampil sebagai <b>48.000.000</b>.</span></div>
+  <div class="g3" style="margin-bottom:14px">
+    <div><label for="biz">Nama / jenis usaha</label><input type="text" id="biz" placeholder="mis. kedai kopi"></div>
+    <div><label for="mg">Margin laba kotor (%)</label><input type="number" id="mg" value="40" min="1" max="95"></div>
+    <div><label for="cat">Model penjualan</label><select id="cat"><option value="offline">Toko / outlet fisik</option><option value="hybrid">Fisik + online</option><option value="online">Online</option></select></div>
+  </div>
+  <div class="tw"><table class="dt">
+    <thead><tr><th>Bulan</th><th style="text-align:right">Omzet (Rp)</th><th style="text-align:right">Transaksi</th><th style="text-align:right">Pelanggan baru</th><th style="text-align:right">Biaya iklan (Rp)</th><th style="text-align:right">Biaya tetap (Rp)</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div class="row"><button id="add">Tambah bulan</button><button id="sample">Data contoh</button><button id="reset">Kosongkan</button></div>
+  <details><summary>Impor dari CSV / Excel (tempel)</summary>
+    <p class="sub" style="margin-top:8px">Format per baris: bulan, omzet, transaksi, pelanggan baru, biaya iklan, biaya tetap. Pemisah koma, titik koma, atau tab.</p>
+    <textarea id="csv" placeholder="Jan,48000000,960,140,3000000,12000000"></textarea>
+    <div class="row"><button id="imp">Impor</button></div>
+  </details>
+  <h3>Kondisi usaha saat ini</h3>
+  <div class="checks" id="ctx">
+    <label><input type="checkbox" value="komp"> Ada kompetitor baru</label>
+    <label><input type="checkbox" value="harga"> Harga jual naik baru-baru ini</label>
+    <label><input type="checkbox" value="mutu"> Ada keluhan kualitas / pelayanan</label>
+    <label><input type="checkbox" value="tren"> Selera atau tren pasar berubah</label>
+    <label><input type="checkbox" value="lokasi"> Lalu lintas pembeli di lokasi berkurang</label>
+    <label><input type="checkbox" value="musim"> Periode ini biasanya sepi (musiman)</label>
+  </div>
+  <div class="row"><button class="p" id="go">Analisis bisnis saya</button></div>
+</section>
+
+<div id="res" class="hide">
+<section id="s2">
+  <h2>Diagnosis</h2>
+  <p class="sub" id="dsub"></p>
+  <div class="top">
+    <div class="gauge" id="gauge"></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <h3>Omzet vs titik impas bulanan</h3>
+  <div id="c1"></div>
+  <h3>Apa yang menggerakkan penurunan omzet?</h3>
+  <div id="dec"></div>
+  <h3>Penyebab yang paling mungkin</h3>
+  <div id="causes"></div>
+</section>
+
+<section id="s3">
+  <h2>Alternatif pivot</h2>
+  <p class="sub">Diurutkan menurut kecocokan dengan hasil diagnosis. Pilih satu untuk disimulasikan.</p>
+  <div class="pivots" id="pivots"></div>
+</section>
+
+<section id="s4">
+  <h2>Simulasi 6 bulan</h2>
+  <p class="sub" id="simname"></p>
+  <div class="sl">
+    <div><label for="ex">Kualitas eksekusi: <span id="exv"></span></label><input type="range" id="ex" min="30" max="130" value="80"></div>
+    <div><label for="cost">Modal awal: <span id="costv"></span></label><input type="range" id="cost" min="0" max="100" value="10"></div>
+    <div><label for="ramp">Efek penuh dalam: <span id="rampv"></span></label><input type="range" id="ramp" min="1" max="6" value="3"></div>
+  </div>
+  <div id="c2"></div>
+  <div class="lg"><span><i style="background:#0e1a14"></i>Aktual</span><span><i style="background:#d6452f"></i>Tanpa perubahan</span><span><i style="background:#1f7a5a"></i>Dengan pivot (median)</span><span><i style="background:#1f7a5a33;height:10px"></i>Rentang 80% kemungkinan</span></div>
+  <div class="kpis" id="simk" style="margin-top:16px"></div>
+  <div class="vd" id="vd"></div>
+  <h3>Bandingkan semua pivot (pengaturan slider yang sama)</h3>
+  <div class="tw"><table class="cmp" id="cmp"></table></div>
+</section>
+
+<section id="s5">
+  <h2>Rencana 90 hari</h2>
+  <p class="sub" id="plsub"></p>
+  <div class="plan" id="plan"></div>
+  <div class="row"><button class="p" id="pdfbtn">📄 Unduh laporan PDF</button></div>
+  <p class="pdfnote">Di jendela yang terbuka, pilih <b>Simpan sebagai PDF</b> sebagai printer/tujuan. Laporan dibuat rapi dalam format A4.</p>
+</section>
+</div>
+<div id="report" aria-hidden="true"></div>
+<p class="sub" style="margin-top:8px"> · Prototype. Analisis memakai aturan dan simulasi Monte Carlo di browser; angka dampak adalah asumsi, bukan jaminan hasil.</p>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt=n=>(n<0?'-':'')+'Rp'+Math.abs(Math.round(n)).toLocaleString('id-ID');
+const fm=n=>Math.abs(n)>=1e6?(n/1e6).toFixed(1).replace('.',',')+' jt':Math.round(n).toLocaleString('id-ID');
+const pct=n=>(n>0?'+':'')+n.toFixed(1).replace('.',',')+'%';
+const avg=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+const SAMPLE=[['Mei',48e6,960,140,3e6,14e6],['Jun',46e6,930,120,3.5e6,14e6],['Jul',43e6,860,105,4e6,14e6],['Agu',40e6,790,90,4.5e6,14.5e6],['Sep',37e6,730,70,5e6,14.5e6],['Okt',34e6,690,60,5.5e6,14.5e6]];
+
+const LB=['Bulan','Omzet (Rp)','Transaksi','Pelanggan baru','Biaya iklan (Rp)','Biaya tetap (Rp)'];
+const num=x=>+String(x).replace(/\D/g,'')||0;
+const nf=x=>x===''||x==null?'':(+x).toLocaleString('id-ID');
+function fmtInput(el){
+  const pos=el.selectionStart,before=el.value.slice(0,pos).replace(/\D/g,'').length,d=el.value.replace(/\D/g,'');
+  el.value=d?(+d).toLocaleString('id-ID'):'';
+  let n=0,i=0;for(;i<el.value.length&&n<before;i++)if(/\d/.test(el.value[i]))n++;
+  try{el.setSelectionRange(i,i)}catch(e){}
+}
+function addRow(v=['','','','','','']){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td data-label="${LB[0]}"><input type="text" value="${v[0]}" placeholder="mis. Mei" aria-label="Bulan"></td>`+
+    [1,2,3,4,5].map(i=>`<td data-label="${LB[i]}"><input class="num" type="text" inputmode="numeric" autocomplete="off" value="${nf(v[i])}" placeholder="0" aria-label="${LB[i]}"></td>`).join('')+
+    `<td class="del"><button type="button" aria-label="Hapus baris" title="Hapus bulan ini">✕</button></td>`;
+  tr.querySelectorAll('.num').forEach(el=>el.addEventListener('input',()=>fmtInput(el)));
+  tr.querySelector('button').onclick=()=>tr.remove();
+  $('#rows').appendChild(tr);
+}
+const fill=d=>{$('#rows').innerHTML='';d.forEach(addRow)};
+function setCtx(a){document.querySelectorAll('#ctx input').forEach(c=>c.checked=a.includes(c.value))}
+$('#add').onclick=()=>addRow();
+$('#reset').onclick=()=>fill([[],[],[],[]].map(()=>['','','','','','']));
+$('#sample').onclick=()=>{fill(SAMPLE);$('#biz').value='Kedai kopi';$('#mg').value=40;$('#cat').value='offline';setCtx(['komp','lokasi'])};
+$('#imp').onclick=()=>{
+  const r=$('#csv').value.trim().split(/\n/).map(l=>l.split(/[,;\t]/).map(x=>x.trim())).filter(x=>x.length>=6).map(x=>[x[0],...x.slice(1,6).map(n=>+n.replace(/[^\d.]/g,'')||0)]);
+  if(!r.length)return alert('Format tidak terbaca. Pastikan ada 6 kolom per baris.');
+  fill(r);
+};
+const readRows=()=>[...document.querySelectorAll('#rows tr')].map(tr=>{const i=[...tr.querySelectorAll('input')];return{m:i[0].value||'-',rev:num(i[1].value),trx:num(i[2].value),newc:num(i[3].value),ads:num(i[4].value),fix:num(i[5].value)}}).filter(r=>r.rev>0&&r.trx>0);
+const half=a=>{const h=Math.floor(a.length/2);return[avg(a.slice(0,h)),avg(a.slice(a.length-h))]};
+const chg=a=>{const[x,y]=half(a);return x?(y-x)/Math.abs(x)*100:0};
+
+const P=[
+ {id:'online',name:'Buka channel online & marketplace',why:'Menjangkau pembeli di luar lokasi fisik.',tr:.14,tk:.03,cost:12,fx:1.5,mg:-.01,risk:.5,ramp:3,w:{newc:3,lokasi:3,komp:1,off:3},
+  plan:['Bulan 1: daftar marketplace dan layanan antar, foto produk, katalog WhatsApp.','Bulan 2: promo perdana; ukur biaya per pelanggan baru tiap channel.','Bulan 3: pertahankan channel yang balik modal, hentikan yang tidak.']},
+ {id:'bundle',name:'Paket bundling & upsell',why:'Menaikkan nilai belanja per transaksi.',tr:.02,tk:.14,cost:4,fx:0,mg:.01,risk:.3,ramp:2,w:{ticket:4,harga:1,musim:1},
+  plan:['Bulan 1: susun 3 paket hemat dari produk yang sering dibeli bersamaan.','Bulan 2: latih kasir menawarkan tambahan; catat tingkat penerimaan.','Bulan 3: tambah tier premium dan sesuaikan harga paket.']},
+ {id:'loyal',name:'Program pelanggan setia',why:'Membuat pembeli lama kembali lebih sering.',tr:.13,tk:.02,cost:6,fx:.5,mg:-.005,risk:.35,ramp:3,w:{trx:4,mutu:2,komp:2},
+  plan:['Bulan 1: kartu stempel atau poin digital; kumpulkan nomor WhatsApp.','Bulan 2: kirim pesan ke pelanggan yang lama tidak datang.','Bulan 3: tambah hadiah ulang tahun dan tingkat member.']},
+ {id:'niche',name:'Reposisi produk ke niche tertentu',why:'Keluar dari perang harga dengan keunggulan yang jelas.',tr:.12,tk:.1,cost:20,fx:1,mg:.02,risk:.7,ramp:4,w:{komp:4,tren:4,harga:1},
+  plan:['Bulan 1: wawancara 10 pelanggan terbaik; pilih satu segmen utama.','Bulan 2: uji 2–3 produk baru dan pesan merek yang lebih spesifik.','Bulan 3: perbanyak yang laku, hentikan produk lama yang lambat.']},
+ {id:'efisien',name:'Fokus produk andalan & potong biaya',why:'Menjaga laba saat omzet sulit naik cepat.',tr:0,tk:.02,cost:2,fx:-2,mg:.03,risk:.15,ramp:2,w:{ads:4,musim:2,mutu:1,profit:4},
+  plan:['Bulan 1: urutkan produk menurut laba; hentikan 20% terbawah.','Bulan 2: pindahkan anggaran iklan ke yang terbukti efektif; negosiasi pemasok.','Bulan 3: evaluasi biaya tetap (sewa, jam kerja, stok).']},
+ {id:'b2b',name:'Langganan & penjualan B2B',why:'Menambah pemasukan rutin yang lebih stabil.',tr:.08,tk:.14,cost:15,fx:1,mg:-.01,risk:.6,ramp:4,w:{trx:2,newc:2,tren:1,lokasi:2},
+  plan:['Bulan 1: rancang paket langganan; daftar 30 calon kantor/sekolah/event.','Bulan 2: tawarkan percobaan gratis ke 10 calon; catat yang lanjut.','Bulan 3: kontrak berkala dengan klien yang puas.']}
+];
+let A=null,sel=null;
+
+function analyze(){
+  const d=readRows();
+  if(d.length<4)return alert('Isi minimal 4 bulan data (omzet dan transaksi harus lebih dari 0).');
+  const ctx=[...document.querySelectorAll('#ctx input:checked')].map(c=>c.value),mg=(+$('#mg').value||40)/100;
+  const rev=d.map(r=>r.rev),trx=d.map(r=>r.trx),tick=d.map(r=>r.rev/r.trx),newc=d.map(r=>r.newc),ads=d.map(r=>r.ads);
+  const profit=d.map(r=>r.rev*mg-r.ads-r.fix),roas=d.map(r=>r.ads?r.rev/r.ads:0);
+  const c={rev:chg(rev),trx:chg(trx),tk:chg(tick),newc:chg(newc),ads:chg(ads),roas:chg(roas),profit:chg(profit)};
+  const last=avg(rev.slice(-3)),A3=avg(ads.slice(-3)),F3=avg(d.slice(-3).map(r=>r.fix));
+  const g=clamp(Math.pow(rev[rev.length-1]/rev[0],1/(rev.length-1))-1,-.2,.12);
+  const be=(A3+F3)/mg;
+  const [r1,r2]=half(rev),[t1,t2]=half(trx);
+  const lr=Math.log(r2/r1),lt=Math.log(t2/t1);
+  const shareT=Math.abs(lr)>.005?clamp(lt/lr,-1,2):.5;
+  const lp=profit[profit.length-1],slope=(profit[profit.length-1]-profit[0])/(profit.length-1);
+  const runway=lp<=0?0:slope<0?lp/-slope:null;
+  const cs=[],add=(k,s,t,x)=>cs.push({k,s,t,x});
+  if(c.trx<-6)add('trx',Math.min(3,Math.ceil(-c.trx/10)),'Jumlah transaksi menurun',`Transaksi ${pct(c.trx)}. Pembeli datang lebih jarang atau jumlah pembeli berkurang.`);
+  if(c.tk<-4)add('ticket',Math.min(3,Math.ceil(-c.tk/6)),'Nilai belanja per transaksi turun',`Rata-rata belanja ${pct(c.tk)}; pembeli membeli lebih sedikit atau memilih produk murah.`);
+  if(c.newc<-10)add('newc',Math.min(3,Math.ceil(-c.newc/15)),'Pelanggan baru mengering',`Pelanggan baru ${pct(c.newc)}; basis pembeli tidak terisi ulang.`);
+  if(c.ads>10&&c.roas<-10)add('ads',3,'Iklan makin tidak efisien',`Biaya iklan ${pct(c.ads)} tetapi omzet per rupiah iklan ${pct(c.roas)}.`);
+  else if(c.ads<-15&&c.newc<-10)add('ads',2,'Pemasaran dikurangi',`Biaya iklan ${pct(c.ads)} dan pelanggan baru ikut turun; keduanya mungkin berkaitan.`);
+  if(lp<0||c.profit<-25)add('profit',lp<0?3:2,lp<0?'Usaha sudah merugi bulanan':'Laba menipis cepat',lp<0?`Laba bulan terakhir ${fmt(lp)}. Biaya tetap dan iklan melebihi margin.`:`Laba ${pct(c.profit)}. Biaya tetap tidak ikut turun saat omzet turun.`);
+  if($('#cat').value==='offline')add('off',1,'Bergantung pada satu channel','Seluruh penjualan di satu lokasi, jadi sulit mengimbangi penurunan.');
+  const T={komp:['Tekanan kompetitor','Kompetitor baru merebut sebagian pembeli.'],harga:['Kenaikan harga','Kenaikan harga dapat menekan jumlah transaksi.'],mutu:['Kualitas / pelayanan','Keluhan yang tidak ditangani mengurangi pembeli ulang.'],tren:['Perubahan selera pasar','Produk saat ini mungkin kurang sesuai permintaan terbaru.'],lokasi:['Lalu lintas lokasi berkurang','Pembeli yang lewat berkurang sehingga toko kurang terlihat.'],musim:['Faktor musiman','Sebagian penurunan mungkin sementara; bandingkan dengan periode sama tahun lalu.']};
+  ctx.forEach(k=>add(k,k==='musim'?1:2,T[k][0],T[k][1]));
+  if(!cs.length)add('none',1,'Belum ada penyebab dominan','Penurunan kecil atau data belum cukup. Tambah data atau centang kondisi usaha.');
+  cs.sort((a,b)=>b.s-a.s);
+  let score=70+clamp(c.rev,-40,15)*1.0+clamp(c.newc,-40,10)*.25+clamp(c.roas,-30,10)*.15+(lp>0?10:-18)+(c.profit<-25?-8:0);
+  score=Math.round(clamp(score,5,98));
+  A={d,c,g,cs,last,ads:A3,fix:F3,mg,be,shareT,runway,lp,score,rev,profit,biz:$('#biz').value||'usaha Anda'};
+  try{localStorage.setItem('bpa',JSON.stringify({rows:document.querySelector('#rows').innerHTML?readRows().map(r=>[r.m,r.rev,r.trx,r.newc,r.ads,r.fix]):[],biz:$('#biz').value,mg:$('#mg').value,cat:$('#cat').value,ctx}))}catch(e){}
+  render();
+}
+
+function gauge(s){
+  const col=s>=70?'#1f7a5a':s>=45?'#e89a0c':'#d6452f',lab=s>=70?'Sehat':s>=45?'Perlu perhatian':'Kritis';
+  return `<svg viewBox="0 0 120 70"><path d="M10 62A50 50 0 0 1 110 62" fill="none" stroke="#e3e8df" stroke-width="12" stroke-linecap="round"/><path d="M10 62A50 50 0 0 1 110 62" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="${157*(1-s/100)}"/></svg><b>${s}</b><span style="color:${col}">${lab}</span>`;
+}
+function bars(){
+  const {d,rev,be}=A,W=900,H=230,m={l:56,r:12,t:12,b:28},mx=Math.max(...rev,be)*1.1;
+  const bw=(W-m.l-m.r)/rev.length,Y=v=>m.t+(1-v/mx)*(H-m.t-m.b);
+  let s='';
+  for(let i=0;i<=4;i++){const v=mx*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d5dbd0"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5d6b62">${fm(v)}</text>`}
+  rev.forEach((v,i)=>{s+=`<rect x="${m.l+i*bw+bw*.18}" y="${Y(v)}" width="${bw*.64}" height="${H-m.b-Y(v)}" rx="4" fill="${v>=be?'#1f7a5a':'#d6452f'}"/><text x="${m.l+i*bw+bw/2}" y="${H-9}" text-anchor="middle" font-size="12" fill="#5d6b62">${d[i].m}</text>`});
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(be)}" y2="${Y(be)}" stroke="#0e1a14" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-m.r}" y="${Y(be)-6}" text-anchor="end" font-size="12" font-weight="600">Impas ${fm(be)}</text>`;
+  $('#c1').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Omzet bulanan dibanding titik impas">${s}</svg>`;
+}
+
+function render(){
+  const {c,cs,shareT,runway,lp,score,be,last}=A;
+  $('#res').classList.remove('hide');
+  document.querySelectorAll('[data-l]').forEach(a=>a.classList.remove('lock'));
+  $('#dsub').textContent=`Hasil analisis ${A.biz}: omzet ${pct(c.rev)} (paruh akhir vs paruh awal data), laju sekitar ${pct(A.g*100)} per bulan.`;
+  $('#gauge').innerHTML=gauge(score);
+  const K=(l,v,b,t)=>`<div class="kpi ${b?'bad':'ok'}"><b>${t||pct(v)}</b><small>${l}</small></div>`;
+  $('#kpis').innerHTML=K('Omzet',c.rev,c.rev<0)+K('Transaksi',c.trx,c.trx<0)+K('Belanja / transaksi',c.tk,c.tk<0)+K('Pelanggan baru',c.newc,c.newc<0)+K('Laba bulan terakhir',0,lp<0,fmt(lp))+K('Titik impas / bulan',0,last<be,fmt(be))+K('Perkiraan sisa waktu laba',0,runway!==null&&runway<4,runway===null?'Stabil':runway===0?'Sudah rugi':'± '+runway.toFixed(1).replace('.',',')+' bln');
+  bars();
+  const a=Math.round(clamp(shareT,0,1)*100),b=100-a;
+  $('#dec').innerHTML=`<div class="bar"><i style="width:${a}%;background:#d6452f"></i><i style="width:${b}%;background:#e89a0c"></i></div><p class="sub" style="margin:0"><b style="color:#d6452f">${a}%</b> berasal dari perubahan jumlah transaksi, <b style="color:#e89a0c">${b}%</b> dari perubahan nilai belanja per transaksi. ${a>=60?'Fokuskan pada mendatangkan dan mempertahankan pembeli.':b>=60?'Fokuskan pada nilai keranjang belanja.':'Keduanya berperan; perlu strategi gabungan.'}</p>`;
+  $('#causes').innerHTML=cs.map(x=>`<div class="cause"><span class="sev ${x.s>=3?'t':x.s==2?'s':'r'}">${x.s>=3?'Utama':x.s==2?'Penting':'Perlu dicek'}</span><div><b>${x.t}</b><br><span class="sub" style="margin:0">${x.x}</span></div></div>`).join('');
+  const k={};cs.forEach(x=>k[x.k]=x.s);
+  const R=P.map(p=>({...p,sc:Object.entries(p.w).reduce((s,[q,w])=>s+(k[q]||0)*w,0)})).sort((x,y)=>y.sc-x.sc),mx=Math.max(1,R[0].sc);
+  A.R=R;
+  $('#pivots').innerHTML=R.map((p,i)=>`<button class="pv" data-id="${p.id}" aria-pressed="false"><span class="fit">Kecocokan ${Math.round(p.sc/mx*100)}%${i?'':' · paling cocok'}</span><b>${p.name}</b>${p.why}<small>Modal ±${p.cost} jt · Risiko ${p.risk>.55?'tinggi':p.risk>.3?'sedang':'rendah'} · Efek penuh ±${p.ramp} bln</small></button>`).join('');
+  document.querySelectorAll('.pv').forEach(b=>b.onclick=()=>pick(b.dataset.id));
+  pick(R[0].id);
+  location.hash='#s2';
+}
+function pick(id){
+  sel=P.find(p=>p.id===id);
+  document.querySelectorAll('.pv').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  $('#cost').value=sel.cost;$('#ramp').value=sel.ramp;sim();
+  $('#plsub').textContent='Untuk pivot: '+sel.name;
+  $('#plan').innerHTML=sel.plan.map(t=>{const[h,...r]=t.split(': ');return`<div><b>${h}</b>${r.join(': ')}</div>`}).join('');
+}
+
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function run(p,o,e=1,gd=0){
+  const{last,ads,fix,mg,g}=A,gg=clamp(g+gd,-.2,.12),rev=[],base=[];
+  let cum=-o.cost,be=null;
+  for(let t=1;t<=6;t++){
+    const b=last*Math.pow(1+gg,t),r=Math.min(1,t/o.ramp),x=o.ex*e;
+    const pv=b*(1+p.tr*x*r)*(1+p.tk*x*r);
+    cum+=(pv*(mg+p.mg*x*r)-ads-fix-p.fx*1e6)-(b*mg-ads-fix);
+    if(be===null&&cum>=0)be=t;
+    rev.push(pv);base.push(b);
+  }
+  return{rev,base,delta:cum,be};
+}
+function mc(p,o){
+  const R=rng(42),N=300,paths=[],ds=[];
+  for(let i=0;i<N;i++){const r=run(p,o,Math.max(0,1+(R()-.5)*3*p.risk),(R()-.5)*.04);paths.push(r.rev);ds.push(r.delta)}
+  const q=(t,f)=>{const a=paths.map(x=>x[t]).sort((x,y)=>x-y);return a[Math.floor(f*(N-1))]};
+  const L=[0,1,2,3,4,5];
+  return{lo:L.map(t=>q(t,.1)),mid:L.map(t=>q(t,.5)),hi:L.map(t=>q(t,.9)),prob:ds.filter(x=>x>0).length/N};
+}
+const opts=()=>({ex:+$('#ex').value/100,cost:+$('#cost').value*1e6,ramp:+$('#ramp').value});
+function sim(){
+  if(!A||!sel)return;
+  const o=opts();
+  $('#exv').textContent=Math.round(o.ex*100)+'%';$('#costv').textContent=fmt(o.cost);$('#rampv').textContent=o.ramp+' bulan';
+  $('#simname').textContent='Pivot dipilih: '+sel.name+'. Geser slider untuk menguji skenario.';
+  const r=run(sel,o),m=mc(sel,o),sum=a=>a.reduce((x,y)=>x+y,0);
+  chart2(m,r.base);
+  const dr=sum(r.rev)-sum(r.base);
+  $('#simk').innerHTML=`<div class="kpi ${dr>=0?'ok':'bad'}"><b>${fmt(dr)}</b><small>Tambahan omzet 6 bln</small></div><div class="kpi ${r.delta>=0?'ok':'bad'}"><b>${fmt(r.delta)}</b><small>Selisih laba setelah modal</small></div><div class="kpi ${r.be?'ok':'bad'}"><b>${r.be?'Bulan ke-'+r.be:'> 6 bulan'}</b><small>Balik modal</small></div><div class="kpi ${m.prob>=.6?'ok':'bad'}"><b>${Math.round(m.prob*100)}%</b><small>Peluang untung (300 simulasi)</small></div>`;
+  const v=$('#vd'),good=r.delta>0&&m.prob>=.6;
+  v.className='vd'+(good?'':' w');
+  v.innerHTML=good?`<b>Layak dicoba.</b> Estimasi dasar menambah ${fmt(r.delta)} laba dalam 6 bulan dengan peluang untung ${Math.round(m.prob*100)}%. Mulai dari uji kecil 4–6 minggu sebelum menambah modal.`
+   :r.delta>0?`<b>Menjanjikan tetapi berisiko.</b> Estimasi dasar positif, namun peluang untung hanya ${Math.round(m.prob*100)}%. Uji kecil dulu atau perbaiki eksekusi.`
+   :`<b>Belum menguntungkan dalam 6 bulan.</b> Kurangi modal, percepat efek, atau pilih pivot yang lebih cocok dengan penyebab utama.`;
+  A.sim={dr,delta:r.delta,be:r.be,prob:m.prob,vd:v.innerHTML,warn:!good};
+  $('#cmp').innerHTML='<tr><th>Pivot</th><th>Selisih laba</th><th>Balik modal</th><th>Peluang untung</th></tr>'+A.R.map(p=>{const q=run(p,{...o,cost:p.cost*1e6*(o.cost/(sel.cost*1e6||1)),ramp:p.ramp}),mm=mc(p,{...o,cost:p.cost*1e6,ramp:p.ramp});return`<tr data-id="${p.id}"${p.id===sel.id?' style="font-weight:700"':''}><td>${p.name}</td><td style="color:${q.delta>=0?'#1f7a5a':'#d6452f'}">${fmt(q.delta)}</td><td>${q.be?'Bln '+q.be:'> 6 bln'}</td><td>${Math.round(mm.prob*100)}%</td></tr>`}).join('');
+  document.querySelectorAll('#cmp tr[data-id]').forEach(t=>t.onclick=()=>{pick(t.dataset.id);$('#s4').scrollIntoView({behavior:'smooth'})});
+}
+function chart2(m,base){
+  const{d}=A,act=A.rev,n=act.length+6,W=900,H=300,pd={l:56,r:12,t:12,b:28},L=act.length-1;
+  const all=[...act,...base,...m.lo,...m.hi],mx=Math.max(...all)*1.06,mn=Math.min(...all)*.85;
+  const X=i=>pd.l+i*(W-pd.l-pd.r)/(n-1),Y=v=>pd.t+(1-(v-mn)/(mx-mn))*(H-pd.t-pd.b);
+  const ln=(a,o,c,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"${dash?' stroke-dasharray="6 5"':''} points="${a.map((v,i)=>X(i+o)+','+Y(v)).join(' ')}"/>`;
+  let s='';
+  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;s+=`<line x1="${pd.l}" x2="${W-pd.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d5dbd0"/><text x="${pd.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5d6b62">${fm(v)}</text>`}
+  const lab=[...d.map(r=>r.m),...[1,2,3,4,5,6].map(i=>'+'+i)];
+  s+=lab.map((l,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#5d6b62">${l}</text>`).join('');
+  const up=[act[L],...m.hi].map((v,i)=>X(L+i)+','+Y(v)),dn=[act[L],...m.lo].map((v,i)=>X(L+i)+','+Y(v)).reverse();
+  s+=`<polygon points="${up.concat(dn).join(' ')}" fill="#1f7a5a" opacity=".16"/><line x1="${X(L)}" x2="${X(L)}" y1="${pd.t}" y2="${H-pd.b}" stroke="#5d6b62" stroke-dasharray="3 4"/>`;
+  s+=ln(act,0,'#0e1a14')+ln([act[L],...base],L,'#d6452f',1)+ln([act[L],...m.mid],L,'#1f7a5a');
+  $('#c2').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Proyeksi omzet dengan dan tanpa pivot">${s}</svg>`;
+}
+
+
+/* ===== Laporan PDF ===== */
+function buildReport(){
+  if(!A||!sel||!A.sim)return false;
+  const{c,cs,lp,score,be,last,mg,d,profit,biz,R}=A,S=A.sim;
+  const lab=score>=70?'Sehat':score>=45?'Perlu perhatian':'Kritis';
+  const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const bn=n=>n.toLocaleString('id-ID');
+  const K=(l,t,bad)=>`<div class="rp-k ${bad?'bad':'ok'}"><b>${t}</b><small>${l}</small></div>`;
+  const mx=Math.max(1,R[0].sc),cur=R.find(x=>x.id===sel.id),fit=Math.round(cur.sc/mx*100);
+  const rows=d.map((r,i)=>`<tr><td>${r.m}</td><td>${fmt(r.rev)}</td><td>${bn(r.trx)}</td><td>${fmt(r.rev/r.trx)}</td><td>${bn(r.newc)}</td><td>${fmt(r.ads)}</td><td>${fmt(r.fix)}</td><td class="${profit[i]<0?'neg':'pos'}">${fmt(profit[i])}</td></tr>`).join('');
+  const causes=cs.slice(0,5).map(x=>`<div class="rp-cause"><span class="sev ${x.s>=3?'t':x.s==2?'s':'r'}">${x.s>=3?'Utama':x.s==2?'Penting':'Perlu dicek'}</span><div><b>${x.t}</b><span class="t2">${x.x}</span></div></div>`).join('');
+  const risk=sel.risk>.55?'tinggi':sel.risk>.3?'sedang':'rendah';
+  const plan=sel.plan.map((t,i)=>{const[h,...r]=t.split(': ');return`<div class="rp-step"><em>${i+1}</em><b>${h}</b><span>${r.join(': ')}</span></div>`}).join('');
+  $('#report').innerHTML=`
+  <div class="rp-head">
+    <div>
+      <div class="rp-brand"><div class="mark"></div>Business Pivot Advisor</div>
+      <h1>Laporan Analisis Bisnis</h1>
+      <p>${biz} · dibuat ${tgl}</p>
+      <div class="rp-tags"><span>${d.length} bulan data</span><span>Margin ${Math.round(mg*100)}%</span><span>Omzet ${pct(c.rev)}</span></div>
+    </div>
+    <div class="gauge">${gauge(score)}</div>
+  </div>
+
+  <div class="rp-h"><i>1</i>Ringkasan kondisi</div>
+  <p class="rp-s">Skor kesehatan <b>${score}/100 (${lab})</b>. Perubahan dihitung dari paruh akhir dibanding paruh awal data.</p>
+  <div class="rp-kpis">
+    ${K('Omzet',pct(c.rev),c.rev<0)}${K('Transaksi',pct(c.trx),c.trx<0)}${K('Belanja / transaksi',pct(c.tk),c.tk<0)}${K('Pelanggan baru',pct(c.newc),c.newc<0)}
+    ${K('Laba bulan terakhir',fmt(lp),lp<0)}${K('Titik impas / bulan',fmt(be),last<be)}${K('Omzet 3 bln terakhir (rata-rata)',fmt(last),last<be)}${K('Sisa waktu laba',A.runway===null?'Stabil':A.runway===0?'Sudah rugi':'± '+A.runway.toFixed(1).replace('.',',')+' bln',A.runway!==null&&A.runway<4)}
+  </div>
+
+  <div class="rp-h"><i>2</i>Data penjualan</div>
+  <p class="rp-s">Angka yang Anda masukkan, beserta laba bulanan hasil perhitungan.</p>
+  <table><thead><tr><th>Bulan</th><th>Omzet</th><th>Transaksi</th><th>Belanja / trx</th><th>Pelanggan baru</th><th>Iklan</th><th>Biaya tetap</th><th>Laba</th></tr></thead><tbody>${rows}</tbody></table>
+
+  <div class="rp-h"><i>3</i>Omzet vs titik impas</div>
+  <p class="rp-s">Batang hijau di atas garis putus-putus berarti usaha menutup biaya bulan itu; merah berarti di bawah titik impas.</p>
+  <div class="rp-chart">${$('#c1').innerHTML}</div>
+
+  <div class="rp-h"><i>4</i>Penyebab yang paling mungkin</div>
+  <div class="rp-card">${causes}</div>
+
+  <div class="rp-h"><i>5</i>Pivot yang dipilih</div>
+  <div class="rp-pivot">
+    <h3>${sel.name}</h3><p>${sel.why}</p>
+    <div class="rp-chips"><span>Kecocokan ${fit}%</span><span>Modal ± ${sel.cost} jt</span><span>Risiko ${risk}</span><span>Efek penuh ± ${sel.ramp} bln</span></div>
+  </div>
+
+  <div class="rp-h"><i>6</i>Simulasi 6 bulan</div>
+  <p class="rp-s">Garis hijau = proyeksi dengan pivot, area hijau muda = rentang 80% kemungkinan, garis merah = jika tidak ada perubahan.</p>
+  <div class="rp-grp"><div class="rp-chart">${$('#c2').innerHTML}${$('#s4 .lg').outerHTML}</div>
+  <div class="rp-kpis" style="margin-top:12px">
+    ${K('Tambahan omzet 6 bln',fmt(S.dr),S.dr<0)}${K('Selisih laba setelah modal',fmt(S.delta),S.delta<0)}${K('Balik modal',S.be?'Bulan ke-'+S.be:'> 6 bulan',!S.be)}${K('Peluang untung',Math.round(S.prob*100)+'%',S.prob<.6)}
+  </div>
+  <div class="vd${S.warn?' w':''}">${S.vd}</div></div>
+
+  <div class="rp-h"><i>7</i>Rencana 90 hari</div>
+  <p class="rp-s">Langkah bertahap untuk: ${sel.name}.</p>
+  <div class="rp-plan">${plan}</div>
+
+  <div class="rp-h"><i>8</i>Perbandingan semua pivot</div>
+  <p class="rp-s">Dengan pengaturan simulasi yang sama.</p>
+  <table class="cmp">${$('#cmp').innerHTML}</table>
+
+  <div class="rp-foot"><span>Business Pivot Advisor · ${tgl}</span><span>Analisis memakai aturan dan simulasi Monte Carlo; angka dampak adalah asumsi, bukan jaminan hasil.</span></div>`;
+  return true;
+}
+let _t=document.title;
+window.addEventListener('beforeprint',()=>{if(buildReport()){_t=document.title;document.title='Laporan Analisis Bisnis - '+A.biz}});
+window.addEventListener('afterprint',()=>{document.title=_t});
+$('#pdfbtn').onclick=()=>{if(!A)return alert('Jalankan analisis dulu dengan menekan "Analisis bisnis saya".');if(!buildReport())return alert('Laporan belum siap, coba lagi.');_t=document.title;document.title='Laporan Analisis Bisnis - '+A.biz;setTimeout(()=>window.print(),150)};
+
+$('#go').onclick=analyze;
+['ex','cost','ramp'].forEach(i=>$('#'+i).addEventListener('input',sim));
+document.querySelectorAll('aside a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('aside a').forEach(x=>x.classList.remove('on'));a.classList.add('on')}));
+try{
+  const sv=JSON.parse(localStorage.getItem('bpa')||'null');
+  if(sv&&sv.rows&&sv.rows.length){fill(sv.rows);$('#biz').value=sv.biz||'';$('#mg').value=sv.mg||40;$('#cat').value=sv.cat||'offline';setCtx(sv.ctx||[])}
+  else{fill(SAMPLE);$('#biz').value='Kedai kopi';setCtx(['komp','lokasi'])}
+}catch(e){fill(SAMPLE);setCtx(['komp','lokasi'])}
+</script>
+</body>
+</html>
